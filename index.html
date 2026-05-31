@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi Sitio | Plantilla Landing</title>
+  <meta name="description" content="Plantilla de página web moderna, responsiva y fácil de personalizar." />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root{
+      --bg: #ffffff;
+      --surface: #f6f7f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-contrast: #ffffff;
+      --ring: #93c5fd;
+      --shadow: 0 10px 25px rgba(2,6,23,0.08);
+      --radius: 16px;
+    }
+    [data-theme="dark"]{
+      --bg: #0b1020;
+      --surface: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-contrast: #0b1020;
+      --ring: #2563eb;
+      --shadow: 0 10px 25px rgba(0,0,0,0.45);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: var(--bg); color: var(--text); line-height:1.6;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:1100px; margin:0 auto; padding:0 20px}
+
+    /* Header */
+    header{position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(8px); background: color-mix(in srgb, var(--bg), transparent 15%); border-bottom:1px solid color-mix(in srgb, var(--muted), transparent 70%);} 
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:700}
+    .logo{width:32px; height:32px; border-radius:10px; background:linear-gradient(135deg, var(--primary), #06b6d4); box-shadow:var(--shadow)}
+    .links{display:flex; gap:18px}
+    .links a{padding:8px 12px; border-radius:10px; color:var(--muted)}
+    .links a:hover{background:var(--surface); color:var(--text)}
+    .actions{display:flex; gap:10px; align-items:center}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:12px; border:1px solid color-mix(in srgb, var(--muted), transparent 70%); background:var(--bg); box-shadow:var(--shadow); cursor:pointer}
+    .btn.primary{background:var(--primary); color:var(--primary-contrast); border-color:transparent}
+    .btn.ghost{background:transparent; box-shadow:none}
+
+    .menu-toggle{display:none}
+    @media (max-width: 860px){
+      .links{display:none}
+      .menu-toggle{display:inline-flex}
+    }
+
+    /* Sections */
+    section{padding:64px 0}
+    .hero{padding:86px 0}
+    .hero-grid{display:grid; grid-template-columns: 1.1fr 0.9fr; gap:40px; align-items:center}
+    .headline{font-size: clamp(28px, 4vw, 48px); line-height:1.1; letter-spacing:-0.02em; margin:0 0 12px}
+    .subhead{font-size: clamp(16px, 2vw, 18px); color:var(--muted); margin:0 0 24px}
+    .cta{display:flex; gap:12px; flex-wrap:wrap}
+    .card{background:var(--surface); border:1px solid color-mix(in srgb, var(--muted), transparent 70%); border-radius: var(--radius); padding:22px; box-shadow:var(--shadow)}
+
+    .mockup{aspect-ratio: 4/3; background: conic-gradient(from 45deg, color-mix(in srgb, var(--primary), white 50%), #06b6d4, #22c55e, #f59e0b, var(--primary)); border-radius:24px; position:relative; overflow:hidden; box-shadow: var(--shadow)}
+    .mockup::after{content:""; position:absolute; inset:0; background: radial-gradient(60% 80% at 70% 30%, rgba(255,255,255,.25), transparent 60%)}
+
+    /* Features */
+    .features-grid{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    @media (max-width: 960px){.hero-grid{grid-template-columns:1fr}.features-grid{grid-template-columns:1fr 1fr}}
+    @media (max-width: 560px){.features-grid{grid-template-columns:1fr}}
+
+    .feature{display:grid; grid-template-columns:48px 1fr; gap:12px; align-items:flex-start}
+    .icon{width:48px; height:48px; display:grid; place-items:center; border-radius:12px; background: color-mix(in srgb, var(--primary), transparent 80%)}
+    .muted{color:var(--muted)}
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns: repeat(3, 1fr); gap:18px}
+    @media (max-width: 960px){.pricing{grid-template-columns:1fr}}
+    .price-card{padding:28px}
+    .price{font-size:34px; font-weight:800}
+
+    /* Contact */
+    form{display:grid; gap:12px}
+    input, textarea{width:100%; padding:12px 14px; border-radius:10px; border:1px solid color-mix(in srgb, var(--muted), transparent 70%); background: var(--bg); color:var(--text)}
+    input:focus, textarea:focus{outline:none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--ring), transparent 60%)}
+    textarea{min-height:120px; resize:vertical}
+
+    /* Footer */
+    footer{padding:24px 0; border-top:1px solid color-mix(in srgb, var(--muted), transparent 70%); color:var(--muted)}
+
+    /* Utility */
+    .center{text-align:center}
+    .badge{display:inline-flex; align-items:center; gap:8px; font-size:12px; padding:6px 10px; border-radius:999px; background: color-mix(in srgb, var(--primary), transparent 85%); color: var(--primary)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="logo" aria-hidden="true"></span>
+        <span>Mi Sitio</span>
+      </a>
+      <nav class="links" aria-label="Principal">
+        <a href="#caracteristicas">Características</a>
+        <a href="#precios">Precios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="actions">
+        <button id="themeBtn" class="btn ghost" aria-label="Cambiar tema">🌓</button>
+        <button class="btn primary" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Empezar</button>
+        <button class="btn menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" hidden class="container" style="padding-bottom:12px">
+      <div class="card" role="menu">
+        <a role="menuitem" class="btn ghost" href="#caracteristicas">Características</a>
+        <a role="menuitem" class="btn ghost" href="#precios">Precios</a>
+        <a role="menuitem" class="btn ghost" href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">✨ Plantilla lista para usar</span>
+          <h1 class="headline">Lanza tu sitio web en minutos</h1>
+          <p class="subhead">Diseño limpio, rápido y responsive. Edita textos, colores y secciones para adaptarlo a tu negocio, proyecto o portafolio.</p>
+          <div class="cta">
+            <a class="btn primary" href="#precios">Ver planes</a>
+            <a class="btn" href="#caracteristicas">Conocer más</a>
+          </div>
+        </div>
+        <div class="card">
+          <div class="mockup" aria-hidden="true"></div>
+          <p class="muted" style="margin-top:12px">Tip: reemplaza este bloque por una imagen de tu producto (arrástrala al archivo y usa <code>&lt;img loading=lazy&gt;</code>).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="caracteristicas">
+      <div class="container">
+        <div class="center" style="margin-bottom:18px">
+          <h2 style="margin:0 0 6px">Todo lo que necesitas</h2>
+          <p class="muted">Código simple, accesible y pensado para escalar.</p>
+        </div>
+        <div class="features-grid">
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">💨</div>
+            <div>
+              <h3 style="margin:0 0 6px">Rápido y ligero</h3>
+              <p class="muted">HTML, CSS y JS puros, sin dependencias externas. Carga veloz y buen SEO.</p>
+            </div>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">📱</div>
+            <div>
+              <h3 style="margin:0 0 6px">Responsive</h3>
+              <p class="muted">Se adapta automáticamente a móviles, tablets y escritorio.</p>
+            </div>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">🛡️</div>
+            <div>
+              <h3 style="margin:0 0 6px">Accesible</h3>
+              <p class="muted">Etiquetas semánticas, contraste adecuado y navegación con teclado.</p>
+            </div>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">🎨</div>
+            <div>
+              <h3 style="margin:0 0 6px">Fácil de personalizar</h3>
+              <p class="muted">Cambia colores desde <code>:root</code>. Agrega o quita secciones sin romper el diseño.</p>
+            </div>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">⚙️</div>
+            <div>
+              <h3 style="margin:0 0 6px">Listo para crecer</h3>
+              <p class="muted">Estructura clara para integrar frameworks, analíticas y más.</p>
+            </div>
+          </div>
+          <div class="card feature">
+            <div class="icon" aria-hidden="true">🔒</div>
+            <div>
+              <h3 style="margin:0 0 6px">Buenas prácticas</h3>
+              <p class="muted">Metadatos, foco visible, y componentes reutilizables.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="precios">
+      <div class="container">
+        <div class="center" style="margin-bottom:18px">
+          <h2 style="margin:0 0 6px">Precios simples</h2>
+          <p class="muted">Elige el plan que mejor se adapte a ti.</p>
+        </div>
+        <div class="pricing">
+          <article class="card price-card" aria-labelledby="plan-basico">
+            <h3 id="plan-basico" style="margin:0 0 6px">Básico</h3>
+            <p class="muted">Ideal para proyectos personales</p>
+            <p class="price">$0<span class="muted" style="font-size:14px">/mes</span></p>
+            <ul>
+              <li>Una página</li>
+              <li>Soporte por correo</li>
+              <li>Actualizaciones mensuales</li>
+            </ul>
+            <button class="btn" aria-label="Elegir plan básico">Elegir</button>
+          </article>
+          <article class="card price-card" aria-labelledby="plan-pro">
+            <h3 id="plan-pro" style="margin:0 0 6px">Pro ⭐</h3>
+            <p class="muted">Para negocios y creadores</p>
+            <p class="price">$9<span class="muted" style="font-size:14px">/mes</span></p>
+            <ul>
+              <li>Todas las secciones</li>
+              <li>Soporte prioritario</li>
+              <li>Integraciones</li>
+            </ul>
+            <button class="btn primary" aria-label="Elegir plan Pro">Elegir</button>
+          </article>
+          <article class="card price-card" aria-labelledby="plan-empresas">
+            <h3 id="plan-empresas" style="margin:0 0 6px">Empresas</h3>
+            <p class="muted">A la medida de tu equipo</p>
+            <p class="price">$49<span class="muted" style="font-size:14px">/mes</span></p>
+            <ul>
+              <li>Múltiples sitios</li>
+              <li>Soporte 24/7</li>
+              <li>SLAs y asesoría</li>
+            </ul>
+            <button class="btn" aria-label="Contactar ventas" onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contactar</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contacto">
+      <div class="container">
+        <div class="card" style="padding:26px">
+          <div class="center" style="margin-bottom:12px">
+            <h2 style="margin:0">Hablemos 🚀</h2>
+            <p class="muted">Envíame un mensaje y te respondo pronto.</p>
+          </div>
+          <form id="contactForm" aria-describedby="formMsg">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+              <label>Nombre
+                <input name="nombre" autocomplete="name" required placeholder="Tu nombre" />
+              </label>
+              <label>Correo
+                <input type="email" name="email" autocomplete="email" required placeholder="tucorreo@ejemplo.com" />
+              </label>
+            </div>
+            <label>Mensaje
+              <textarea name="mensaje" required placeholder="Cuéntame sobre tu proyecto..."></textarea>
+            </label>
+            <div style="display:flex; gap:10px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+              <button class="btn primary" type="submit">Enviar mensaje</button>
+              <a class="btn" href="https://wa.me/521234567890" target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
+            <p id="formMsg" class="muted" role="status" aria-live="polite" style="margin:6px 2px 0"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <small>© <span id="year"></span> Mi Sitio. Todos los derechos reservados.</small>
+      <small><a class="muted" href="#inicio">Volver arriba ↑</a></small>
+    </div>
+  </footer>
+
+  <script>
+    // Tema claro/oscuro con persistencia
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('themeBtn');
+    const saved = localStorage.getItem('theme');
+    if(saved){ document.documentElement.setAttribute('data-theme', saved); }
+    themeBtn?.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Menú móvil
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', () => {
+      const open = mobileMenu.hasAttribute('hidden') ? false : true;
+      mobileMenu.toggleAttribute('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Formulario: demo de envío (sin backend)
+    const form = document.getElementById('contactForm');
+    const formMsg = document.getElementById('formMsg');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      // Aquí podrías usar fetch() a tu backend; por ahora simulamos éxito
+      formMsg.textContent = '¡Gracias, ' + (data.nombre || '🙂') + '! Tu mensaje fue enviado (demostración).';
+      form.reset();
+    });
+
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
