@@ -298,7 +298,7 @@
     const menuBtn = document.getElementById('menuBtn');
     const mobileMenu = document.getElementById('mobileMenu');
     menuBtn?.addEventListener('click', () => {
-      const open = mobileMenu.hasAttribute('hidden') ? false : true;
+      const open = !mobileMenu.hasAttribute('hidden');
       mobileMenu.toggleAttribute('hidden');
       menuBtn.setAttribute('aria-expanded', String(!open));
     });
